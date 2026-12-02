@@ -921,6 +921,11 @@ function PendingQuestion({ question, catalog, onDone }) {
         Submitted by {question.submitter_name || 'anonymous'}
         {question.submitted_at && ` on ${new Date(question.submitted_at).toLocaleDateString()}`}
       </p>
+      {question.also_file_to?.length > 0 && (
+        <p className="text-xs text-muted">
+          📋 Approving also files a copy in: {question.also_file_to.map((p) => `${p.professor_name} › ${p.topic_name}`).join(' · ')}
+        </p>
+      )}
       {question.submitter_note && (
         <p className="rounded-md bg-panel px-2 py-1 text-xs text-ink">
           <span className="font-bold text-info">Leader&apos;s note:</span> {question.submitter_note}
